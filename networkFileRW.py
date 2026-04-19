@@ -5,13 +5,18 @@
 #Update routers and switches;
 #read equipment from a file, write updates & errors to file
 
-##---->>>> Use a try/except clause to import the JSON module
+
+try:
+    import json
+except ImportError:
+    print("Error importing json module")
 
 
+ROUTER_FILE = "equip_r.txt"
+SWITCH_FILE = "equip_s.txt"
+UPDATED_FILE = "updated.txt"	
+ERROR_FILE = "errors.txt"
 
-##---->>>> Create file constants for the file names; file constants can be reused
-##         There are 2 files to read this program: equip_r.txt and equip_s.txt
-##         There are 2 files to write in this program: updated.txt and errors.txt
       
 
 
@@ -59,20 +64,17 @@ def getValidIP(invalidIPCount, invalidIPAddresses):
         
 def main():
 
-    ##---->>>> open files here
-
-
+    
+    routerFile = open(ROUTER_FILE, "r")
+    switchFile = open(SWITCH_FILE, "r")
+	
 
     
     #dictionaries
-    ##---->>>> read the routers and addresses into the router dictionary
+  	
+    routers = json.load(routerFile)
 
-    routers = {}
-
-
-    ##---->>>> read the switches and addresses into the switches dictionary
-
-    switches = {}
+    switches = json.load(switchFile)
 
 
     #the updated dictionary holds the device name and new ip address
@@ -130,14 +132,18 @@ def main():
     print()
     print("Number of devices updated:", devicesUpdatedCount)
 
-    ##---->>>> write the updated equipment dictionary to a file
+    updatedFile = open(UPDATED_FILE, "w")
+    json.dump(updated, updatedFile)
+    updatedFile.close()
 
     
     print("Updated equipment written to file 'updated.txt'")
     print()
     print("\nNumber of invalid addresses attempted:", invalidIPCount)
 
-    ##---->>>> write the list of invalid addresses to a file
+    errorFile = open(ERROR_FILE, "w")
+    json.dump(invalidIPAddresses, errorFile)
+    errorFile.close()
     
 
     print("List of invalid addresses written to file 'errors.txt'")
